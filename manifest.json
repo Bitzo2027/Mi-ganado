@@ -1,0 +1,11 @@
+{
+  "name": "Mi Ganado",
+  "short_name": "Mi Ganado",
+  "description": "Registro ganadero offline con IndexedDB",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6f0",
+  "theme_color": "#2f5233",
+  "lang": "es"
+}
