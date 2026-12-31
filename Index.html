@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#2f5233" />
+  <title>Mi Ganado</title>
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root { --bg: #f4f6f0; --card: #ffffff; --primary: #2f5233; --text: #1b241c; --muted: #5a665b; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); padding: 16px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+    h1 { font-size: 1.35rem; margin: 0; }
+    .pill { font-size: 0.8rem; padding: 6px 10px; border-radius: 999px; background: #dce7dc; color: var(--primary); font-weight: 600; }
+    .grid { display: grid; gap: 12px; }
+    .card { background: var(--card); border-radius: 14px; padding: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
+    input, select, button { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #cbd5cb; font-size: 1rem; }
+    button { background: var(--primary); color: #fff; border: none; font-weight: 600; cursor: pointer; }
+    button.secondary { background: #e6ede6; color: var(--primary); }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .item { border-top: 1px solid #edf2ed; padding-top: 10px; margin-top: 10px; }
+    .meta { font-size: 0.85rem; color: var(--muted); }
+    .empty { color: var(--muted); text-align: center; padding: 18px 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Mi Ganado</h1>
+    <span id="estado-red" class="pill">Verificando...</span>
+  </header>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Nuevo animal</h2>
+      <form id="form-animal" class="grid">
+        <div class="row">
+          <div>
+            <label for="caravana">Caravana</label>
+            <input id="caravana" required placeholder="Ej: A-104" />
+          </div>
+          <div>
+            <label for="categoria">Categoría</label>
+            <select id="categoria">
+              <option value="Vaca">Vaca</option>
+              <option value="Vaquillona">Vaquillona</option>
+              <option value="Ternero/a">Ternero/a</option>
+              <option value="Novillo">Novillo</option>
+              <option value="Toro">Toro</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label for="potrero">Potrero</label>
+            <select id="potrero"></select>
+          </div>
+          <div>
+            <label for="peso">Peso inicial (kg)</label>
+            <input id="peso" type="number" min="0" step="0.5" placeholder="Ej: 410" />
+          </div>
+        </div>
+        <button type="submit">Guardar animal</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Evento (sanidad, pesaje o movimiento)</h2>
+      <form id="form-evento" class="grid">
+        <div>
+          <label for="evento-animal">Animal</label>
+          <select id="evento-animal" required></select>
+        </div>
+        <div class="row">
+          <div>
+            <label for="evento-tipo">Tipo</label>
+            <select id="evento-tipo">
+              <option value="Sanidad">Sanidad / Vacuna</option>
+              <option value="Pesaje">Pesaje</option>
+              <option value="Movimiento">Cambio de potrero</option>
+              <option value="Venta">Venta</option>
+            </select>
+          </div>
+          <div>
+            <label for="evento-valor">Detalle / kg / potrero</label>
+            <input id="evento-valor" required placeholder="Ej: Aftosa / 435 kg / Monte" />
+          </div>
+        </div>
+        <button type="submit">Registrar evento</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Potreros</h2>
+      <form id="form-potrero" class="row">
+        <input id="nuevo-potrero" placeholder="Nombre del potrero" required />
+        <button type="submit">Agregar</button>
+      </form>
+      <div id="lista-potreros" class="meta" style="margin-top:8px;"></div>
+    </section>
+
+    <section class="card">
+      <h2>Rodeo (<span id="total-animales">0</span>)</h2>
+      <div id="lista-animales"></div>
+    </section>
+
+    <section class="card">
+      <h2>Respaldo local</h2>
+      <div class="row">
+        <button id="btn-exportar" type="button" class="secondary">Exportar JSON</button>
+        <label class="secondary" style="display:flex;align-items:center;justify-content:center;cursor:pointer;">
+          Importar JSON
+          <input id="input-importar" type="file" accept="application/json" style="display:none;" />
+        </label>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
